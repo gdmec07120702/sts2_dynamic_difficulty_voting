@@ -145,19 +145,14 @@ public sealed class TestStrengthRelic : RelicModel
     protected override string BigIconPath => "res://images/relics/girya.png";
     public override bool IsAllowedInShops => false;
 
-    public override Task AfterCreatureAddedToCombat(Creature creature)
+    public override Task BeforeCombatStart()
     {
-        if (creature == Owner.Creature)
-        {
-            return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<
-                MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(
-                new MegaCrit.Sts2.Core.GameActions.Multiplayer.ThrowingPlayerChoiceContext(),
-                creature,
-                999m,
-                creature,
-                null);
-        }
-
-        return Task.CompletedTask;
+        return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<
+            MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(
+            new MegaCrit.Sts2.Core.GameActions.Multiplayer.ThrowingPlayerChoiceContext(),
+            Owner.Creature,
+            999m,
+            Owner.Creature,
+            null);
     }
 }
