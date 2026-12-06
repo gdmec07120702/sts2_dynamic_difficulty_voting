@@ -1,9 +1,11 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -88,28 +90,38 @@ internal static class AncientEventVotePatch
     private static async Task ApplyVoteChoice(AncientEventModel ancient, string option)
     {
         int actIndex = ancient.Owner.RunState.CurrentActIndex;
-        Type? relicType = (actIndex, option) switch
+        try
         {
-            (1, "NORMAL") => typeof(Act2NormalRelic),
-            (1, "HIGH") => typeof(Act2HighRelic),
-            (2, "VERY_HIGH") => typeof(Act3VeryHighRelic),
-            (2, "EXTREME") => typeof(Act3ExtremeRelic),
-            _ => null
-        };
+            foreach (RelicModel oldRelic in ancient.Owner.Relics
+                         .Where(static relic => DifficultyRelic.IsDifficultyRelic(relic))
+                         .ToArray())
+            {
+                await RelicCmd.Remove(oldRelic);
+            }
 
-        foreach (RelicModel oldRelic in ancient.Owner.Relics
-                     .Where(static relic => DifficultyRelic.IsDifficultyRelic(relic))
-                     .ToArray())
-        {
-            await MegaCrit.Sts2.Core.Commands.RelicCmd.Remove(oldRelic);
+            switch (actIndex, option)
+            {
+                case (1, "NORMAL"):
+                    await RelicCmd.Obtain<Act2NormalRelic>(ancient.Owner);
+                    break;
+                case (1, "HIGH"):
+                    await RelicCmd.Obtain<Act2HighRelic>(ancient.Owner);
+                    break;
+                case (2, "VERY_HIGH"):
+                    await RelicCmd.Obtain<Act3VeryHighRelic>(ancient.Owner);
+                    break;
+                case (2, "EXTREME"):
+                    await RelicCmd.Obtain<Act3ExtremeRelic>(ancient.Owner);
+                    break;
+            }
         }
-
-        if (relicType is not null)
+        catch (Exception ex)
         {
-            RelicModel relic = (RelicModel)Activator.CreateInstance(relicType)!;
-            await MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain(relic, ancient.Owner, ancient.Owner.Relics.Count);
+            Log.Error($"[{Entry.ModId}] 难度投票结果应用失败（{option}）：{ex}");
         }
-
-        ancient.StartPreFinished();
+        finally
+        {
+            ancient.StartPreFinished();
+        }
     }
 }

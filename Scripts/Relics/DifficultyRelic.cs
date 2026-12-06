@@ -2,11 +2,15 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
 
@@ -23,17 +27,42 @@ public abstract class DifficultyRelic : RelicModel
 
     public static bool IsDifficultyRelic(RelicModel relic) => relic is DifficultyRelic;
 
+    public override Task BeforeCombatStart()
+    {
+        if (!IsPrimaryRelic || Owner.RunState.CurrentActIndex != ActIndex)
+        {
+            return Task.CompletedTask;
+        }
+
+        ICombatState? combatState = Owner.Creature.CombatState;
+        if (combatState is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        foreach (Creature enemy in combatState.Enemies.Where(static creature => creature.IsMonster))
+        {
+            ScaleMonsterHealth(enemy);
+        }
+
+        return Task.CompletedTask;
+    }
+
     public override Task AfterCreatureAddedToCombat(Creature creature)
     {
         if (IsPrimaryRelic && creature.IsEnemy && creature.IsMonster && Owner.RunState.CurrentActIndex == ActIndex)
         {
-            int maxHp = creature.MaxHp;
-            int scaledHp = (int)Math.Ceiling(maxHp * DifficultyPercent / 100d);
-            creature.SetMaxHpInternal(scaledHp);
-            creature.SetCurrentHpInternal(scaledHp);
+            ScaleMonsterHealth(creature);
         }
 
         return Task.CompletedTask;
+    }
+
+    private void ScaleMonsterHealth(Creature creature)
+    {
+        int scaledHp = (int)Math.Ceiling(creature.MaxHp * DifficultyPercent / 100d);
+        creature.SetMaxHpInternal(scaledHp);
+        creature.SetCurrentHpInternal(scaledHp);
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -46,10 +75,10 @@ public abstract class DifficultyRelic : RelicModel
     {
         if (IsPrimaryRelic && dealer.IsEnemy && dealer.IsMonster && Owner.RunState.CurrentActIndex == ActIndex)
         {
-            return amount * DifficultyPercent / 100m;
+            return DifficultyPercent / 100m;
         }
 
-        return amount;
+        return 1m;
     }
 
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom room)
@@ -91,7 +120,13 @@ public abstract class DifficultyRelic : RelicModel
         bool modified = false;
         foreach (CardRarity rarity in bonusRarities)
         {
-            CardCreationOptions filteredOptions = creationOptions.WithFilter(card => card.Rarity == rarity);
+            Func<CardModel, bool>? originalFilter = creationOptions.CardPoolFilter;
+            CardCreationOptions filteredOptions = new(
+                creationOptions.CardPools,
+                creationOptions.Source,
+                creationOptions.RarityOdds,
+                card => (originalFilter?.Invoke(card) ?? true) && card.Rarity == rarity);
+            filteredOptions.WithFlags(creationOptions.Flags | CardCreationFlags.NoModifyHooks);
             CardCreationResult? bonus = CardFactory.CreateForReward(player, 1, filteredOptions).FirstOrDefault();
             if (bonus is null)
             {
@@ -147,9 +182,8 @@ public sealed class TestStrengthRelic : RelicModel
 
     public override Task BeforeCombatStart()
     {
-        return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<
-            MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(
-            new MegaCrit.Sts2.Core.GameActions.Multiplayer.ThrowingPlayerChoiceContext(),
+        return PowerCmd.Apply<StrengthPower>(
+            new ThrowingPlayerChoiceContext(),
             Owner.Creature,
             999m,
             Owner.Creature,
