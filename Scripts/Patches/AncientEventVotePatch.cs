@@ -56,8 +56,10 @@ internal static class AncientEventVotePatch
                 VoteOption(ancient, "EXTREME")
             };
 
+        LocString voteBody = new("ancients", "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body");
+        voteBody.Add("OriginalDescription", description);
         VotePages.Add(ancient, new VotePageMarker());
-        SetEventState.Invoke(ancient, new object[] { description, options });
+        SetEventState.Invoke(ancient, new object[] { voteBody, options });
         return false;
     }
 

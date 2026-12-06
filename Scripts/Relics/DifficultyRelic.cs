@@ -1,16 +1,19 @@
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Entities.Rewards;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Rewards;
-using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models.Powers;
+using DynamicDifficultyVoting.Scripts.Rewards;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
 
@@ -66,14 +69,15 @@ public abstract class DifficultyRelic : RelicModel
     }
 
     public override decimal ModifyDamageMultiplicative(
-        Creature target,
+        Creature? target,
         decimal amount,
         MegaCrit.Sts2.Core.ValueProps.ValueProp props,
-        Creature dealer,
-        CardModel cardSource,
-        MegaCrit.Sts2.Core.Entities.Cards.CardPlay cardPlay)
+        Creature? dealer,
+        CardModel? cardSource,
+        MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay)
     {
-        if (IsPrimaryRelic && dealer.IsEnemy && dealer.IsMonster && Owner.RunState.CurrentActIndex == ActIndex)
+        if (IsPrimaryRelic && dealer is { IsEnemy: true, IsMonster: true } &&
+            Owner.RunState.CurrentActIndex == ActIndex)
         {
             return DifficultyPercent / 100m;
         }
@@ -81,68 +85,124 @@ public abstract class DifficultyRelic : RelicModel
         return 1m;
     }
 
-    public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom room)
+    public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
         if (!IsPrimaryRelic || player != Owner || Owner.RunState.CurrentActIndex != ActIndex ||
-            room is not CombatRoom || RewardTier != 4)
+            room is not CombatRoom)
         {
             return false;
         }
-
-        if (rewards.Any(static reward => reward is RelicReward))
-        {
-            return false;
-        }
-
-        rewards.Add(new RelicReward(RelicRarity.None, player));
-        return true;
-    }
-
-    public override bool TryModifyCardRewardOptions(
-        Player player,
-        List<CardCreationResult> cardRewardOptions,
-        CardCreationOptions creationOptions)
-    {
-        if (!IsPrimaryRelic || player != Owner || Owner.RunState.CurrentActIndex != ActIndex ||
-            creationOptions.Source != CardCreationSource.Encounter)
-        {
-            return false;
-        }
-
-        CardRarity[] bonusRarities = RewardTier switch
-        {
-            1 => [CardRarity.Common],
-            2 => [CardRarity.Uncommon, CardRarity.Common],
-            3 or 4 => [CardRarity.Uncommon, CardRarity.Rare],
-            _ => []
-        };
 
         bool modified = false;
-        foreach (CardRarity rarity in bonusRarities)
+        foreach ((CardRarity rarity, Type poolType) in GetBonusCardPools())
         {
-            Func<CardModel, bool>? originalFilter = creationOptions.CardPoolFilter;
-            CardCreationOptions filteredOptions = new(
-                creationOptions.CardPools,
-                creationOptions.Source,
-                creationOptions.RarityOdds,
-                card => (originalFilter?.Invoke(card) ?? true) && card.Rarity == rarity);
-            filteredOptions.WithFlags(creationOptions.Flags | CardCreationFlags.NoModifyHooks);
-            CardCreationResult? bonus = CardFactory.CreateForReward(player, 1, filteredOptions).FirstOrDefault();
-            if (bonus is null)
-            {
-                continue;
-            }
+            CardPoolModel pool = ModelDb.GetById<CardPoolModel>(ModelDb.GetId(poolType));
+            CardCreationOptions options = new(
+                [pool],
+                CardCreationSource.Encounter,
+                CardRarityOddsType.Uniform);
+            rewards.Add(new DifficultyCardReward(options, rarity, player));
+            modified = true;
+        }
 
-            cardRewardOptions.Add(bonus);
+        if (ShouldAddRelicReward())
+        {
+            rewards.Add(new RelicReward(RelicRarity.None, player));
             modified = true;
         }
 
         return modified;
     }
 
+    public override bool TryModifyCardRewardAlternatives(
+        Player player,
+        CardReward cardReward,
+        List<CardRewardAlternative> alternatives)
+    {
+        if (!IsPrimaryRelic || player != Owner || cardReward is not DifficultyCardReward)
+        {
+            return false;
+        }
+
+        alternatives.RemoveAll(static alternative => alternative.OptionId == "Skip");
+        alternatives.Add(new CardRewardAlternative(
+            "DYNAMIC_DIFFICULTY_SACRIFICE",
+            () => ChooseSacrificeUpgrade(player),
+            PostAlternateCardRewardAction.EndSelectionAndCompleteReward));
+        return true;
+    }
+
+    private static async Task ChooseSacrificeUpgrade(Player player)
+    {
+        RelicModel[] options =
+        [
+            ModelDb.Relic<SacrificeStrengthRelic>().ToMutable(),
+            ModelDb.Relic<SacrificeDexterityRelic>().ToMutable(),
+            ModelDb.Relic<SacrificeEnergyRelic>().ToMutable()
+        ];
+        RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
+        if (selected is not null)
+        {
+            await RelicCmd.Obtain(selected, player);
+        }
+    }
+
+    private IEnumerable<(CardRarity Rarity, Type PoolType)> GetBonusCardPools()
+    {
+        CardRarity[] rarities = RewardTier switch
+        {
+            1 => [CardRarity.Common, CardRarity.Uncommon],
+            2 => [CardRarity.Uncommon],
+            3 => [CardRarity.Common, CardRarity.Uncommon],
+            4 => [CardRarity.Uncommon, CardRarity.Rare],
+            _ => []
+        };
+
+        return rarities.Select(rarity => (rarity, GetPoolType(Owner.Character.CardPool.GetType(), rarity)));
+    }
+
+    private bool ShouldAddRelicReward() => RewardTier is 2 or 3 or 4;
+
+    private static Type GetPoolType(Type characterPoolType, CardRarity rarity)
+    {
+        string characterPool = characterPoolType.Name;
+        return (characterPool, rarity) switch
+        {
+            ("IroncladCardPool", CardRarity.Common) => typeof(IroncladCommonRewardCardPool),
+            ("IroncladCardPool", CardRarity.Uncommon) => typeof(IroncladUncommonRewardCardPool),
+            ("IroncladCardPool", CardRarity.Rare) => typeof(IroncladRareRewardCardPool),
+            ("SilentCardPool", CardRarity.Common) => typeof(SilentCommonRewardCardPool),
+            ("SilentCardPool", CardRarity.Uncommon) => typeof(SilentUncommonRewardCardPool),
+            ("SilentCardPool", CardRarity.Rare) => typeof(SilentRareRewardCardPool),
+            ("DefectCardPool", CardRarity.Common) => typeof(DefectCommonRewardCardPool),
+            ("DefectCardPool", CardRarity.Uncommon) => typeof(DefectUncommonRewardCardPool),
+            ("DefectCardPool", CardRarity.Rare) => typeof(DefectRareRewardCardPool),
+            ("RegentCardPool", CardRarity.Common) => typeof(RegentCommonRewardCardPool),
+            ("RegentCardPool", CardRarity.Uncommon) => typeof(RegentUncommonRewardCardPool),
+            ("RegentCardPool", CardRarity.Rare) => typeof(RegentRareRewardCardPool),
+            ("NecrobinderCardPool", CardRarity.Common) => typeof(NecrobinderCommonRewardCardPool),
+            ("NecrobinderCardPool", CardRarity.Uncommon) => typeof(NecrobinderUncommonRewardCardPool),
+            ("NecrobinderCardPool", CardRarity.Rare) => typeof(NecrobinderRareRewardCardPool),
+            _ => throw new InvalidOperationException($"No reward card pool for {characterPool}/{rarity}.")
+        };
+    }
+
     private bool IsPrimaryRelic =>
         Owner.RunState.Players.Count > 0 &&
         Owner.NetId == Owner.RunState.Players[0].NetId;
+}
+
+internal sealed class DifficultyCardReward(CardCreationOptions options, CardRarity rarity, Player player)
+    : CardReward(options, 3, player)
+{
+    public override LocString Description => new(
+        "rewards",
+        rarity switch
+        {
+            CardRarity.Common => "DYNAMIC_DIFFICULTY_VOTING_EXTRA_COMMON_CARD",
+            CardRarity.Uncommon => "DYNAMIC_DIFFICULTY_VOTING_EXTRA_UNCOMMON_CARD",
+            _ => "DYNAMIC_DIFFICULTY_VOTING_EXTRA_RARE_CARD"
+        });
 }
 
 public sealed class Act2NormalRelic : DifficultyRelic

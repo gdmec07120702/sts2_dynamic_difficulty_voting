@@ -1,12 +1,13 @@
 {
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\nWhile you have a difficulty relic, each extra card reward after combat can be sacrificed to choose one upgrade: +1 Strength, +2 Dexterity, or +1 energy per turn for every 3 energy sacrifices.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "Keep the current difficulty",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "Future monsters keep their normal health and damage.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "Set difficulty to {Percent}%",
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.description": "Future monsters have {Percent}% health and deal {Percent}% damage. After each combat, choose 1 of 3 Common cards and 1 of 3 Uncommon cards.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.title": "Set difficulty to {Percent}%",
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage. After each combat, choose 1 of 3 Uncommon cards and gain one relic reward.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.title": "Set difficulty to {Percent}%",
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage. After each combat, choose 1 of 3 Common cards and 1 of 3 Uncommon cards, and gain one relic reward.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.title": "Set difficulty to {Percent}%",
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.description": "Future monsters have {Percent}% health and deal {Percent}% damage."
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.description": "Future monsters have {Percent}% health and deal {Percent}% damage. After each combat, choose 1 of 3 Uncommon cards and 1 of 3 Rare cards, and gain one relic reward."
 }
