@@ -45,19 +45,3 @@ public sealed class SacrificeDexterityRelic : SacrificeUpgradeRelic
             null);
     }
 }
-
-public sealed class SacrificeEnergyRelic : SacrificeUpgradeRelic
-{
-    protected override string IconBaseName => "happyflower";
-    protected override string BigIconPath => "res://images/relics/happyflower.png";
-
-    public override decimal ModifyMaxEnergy(Player player, decimal amount)
-    {
-        if (player != Owner)
-        {
-            return amount;
-        }
-
-        return amount + StackCount / 3;
-    }
-}

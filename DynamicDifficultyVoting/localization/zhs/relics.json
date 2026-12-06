@@ -19,8 +19,5 @@
   "SACRIFICE_STRENGTH_RELIC.flavor": "舍弃眼前的选择，换取更强的打击。",
   "SACRIFICE_DEXTERITY_RELIC.title": "献祭：敏捷",
   "SACRIFICE_DEXTERITY_RELIC.description": "每场战斗开始时，每层此遗物使你获得2点敏捷。",
-  "SACRIFICE_DEXTERITY_RELIC.flavor": "舍弃眼前的选择，换取灵活的身手。",
-  "SACRIFICE_ENERGY_RELIC.title": "献祭：费用",
-  "SACRIFICE_ENERGY_RELIC.description": "每选择3次费用献祭，每回合能量增加1点。",
-  "SACRIFICE_ENERGY_RELIC.flavor": "舍弃眼前的选择，换取更多行动空间。"
+  "SACRIFICE_DEXTERITY_RELIC.flavor": "舍弃眼前的选择，换取灵活的身手。"
 }

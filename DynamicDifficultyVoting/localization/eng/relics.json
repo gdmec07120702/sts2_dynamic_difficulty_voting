@@ -19,8 +19,5 @@
   "SACRIFICE_STRENGTH_RELIC.flavor": "Give up the present choice for a stronger strike.",
   "SACRIFICE_DEXTERITY_RELIC.title": "Sacrifice: Dexterity",
   "SACRIFICE_DEXTERITY_RELIC.description": "At the start of each combat, gain 2 Dexterity for each stack of this relic.",
-  "SACRIFICE_DEXTERITY_RELIC.flavor": "Give up the present choice for nimble defenses.",
-  "SACRIFICE_ENERGY_RELIC.title": "Sacrifice: Energy",
-  "SACRIFICE_ENERGY_RELIC.description": "For every 3 energy sacrifices, gain 1 energy each turn.",
-  "SACRIFICE_ENERGY_RELIC.flavor": "Give up the present choice for more room to act."
+  "SACRIFICE_DEXTERITY_RELIC.flavor": "Give up the present choice for nimble defenses."
 }

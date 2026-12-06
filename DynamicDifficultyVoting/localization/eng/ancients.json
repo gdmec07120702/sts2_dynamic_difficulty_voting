@@ -1,5 +1,5 @@
 {
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\nWhile you have a difficulty relic, each extra card reward after combat can be sacrificed to choose one upgrade: +1 Strength, +2 Dexterity, or +1 energy per turn for every 3 energy sacrifices.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\nWhile you have a difficulty relic, each extra card reward after combat can be sacrificed to choose one upgrade: +1 Strength or +2 Dexterity.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "Keep the current difficulty",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "Future monsters keep their normal health and damage.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "Set difficulty to {Percent}%",

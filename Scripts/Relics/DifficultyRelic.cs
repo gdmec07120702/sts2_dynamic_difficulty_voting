@@ -137,8 +137,7 @@ public abstract class DifficultyRelic : RelicModel
         RelicModel[] options =
         [
             ModelDb.Relic<SacrificeStrengthRelic>().ToMutable(),
-            ModelDb.Relic<SacrificeDexterityRelic>().ToMutable(),
-            ModelDb.Relic<SacrificeEnergyRelic>().ToMutable()
+            ModelDb.Relic<SacrificeDexterityRelic>().ToMutable()
         ];
         RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
         if (selected is not null)

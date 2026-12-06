@@ -1,5 +1,5 @@
 {
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\n持有难度遗物时，每次战斗胜利后的额外卡牌奖励都可以选择献祭，改选一项成长奖励：力量+1、敏捷+2，或每累计3次费用献祭使每回合能量+1。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\n持有难度遗物时，每次战斗胜利后的额外卡牌奖励都可以选择献祭，改选一项成长奖励：力量+1或敏捷+2。",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "维持现状",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "后续怪物的生命和攻击保持原样。",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "提升至{Percent}%难度",

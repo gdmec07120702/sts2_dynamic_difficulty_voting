@@ -29,7 +29,6 @@ public static class Entry
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(TestStrengthRelic));
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(SacrificeStrengthRelic));
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(SacrificeDexterityRelic));
-            ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(SacrificeEnergyRelic));
             Log.Info($"[{ModId}] initialized");
         }
         catch (Exception ex)
