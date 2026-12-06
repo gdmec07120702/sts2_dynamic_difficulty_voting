@@ -20,7 +20,7 @@ internal static class DynamicDifficultySettings
     private static Dictionary<string, int> _percentages = new(StringComparer.OrdinalIgnoreCase);
     private static bool _debugFreeTravel;
 
-    public static int Act2NormalPercent => GetPercent("act2_normal", 100);
+    public static int Act2NormalPercent => GetPercent("act2_normal", 75);
     public static int Act2HighPercent => GetPercent("act2_high", 150);
     public static int Act3VeryHighPercent => GetPercent("act3_very_high", 200);
     public static int Act3ExtremePercent => GetPercent("act3_extreme", 300);

@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
@@ -19,7 +20,20 @@ namespace DynamicDifficultyVoting.Scripts.Relics;
 
 public abstract class DifficultyRelic : RelicModel
 {
-    public abstract int DifficultyPercent { get; }
+    private int _configuredIncreasePercent;
+
+    [SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
+    public int ConfiguredIncreasePercent
+    {
+        get => _configuredIncreasePercent;
+        set
+        {
+            AssertMutable();
+            _configuredIncreasePercent = Math.Clamp(value, 0, 500);
+        }
+    }
+
+    public int DifficultyPercent => 100 + ConfiguredIncreasePercent;
     public abstract int ActIndex { get; }
     protected abstract int RewardTier { get; }
 
@@ -87,7 +101,7 @@ public abstract class DifficultyRelic : RelicModel
 
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (!IsPrimaryRelic || player != Owner || Owner.RunState.CurrentActIndex != ActIndex ||
+        if (player != Owner || Owner.RunState.CurrentActIndex != ActIndex ||
             room is not CombatRoom)
         {
             return false;
@@ -119,7 +133,7 @@ public abstract class DifficultyRelic : RelicModel
         CardReward cardReward,
         List<CardRewardAlternative> alternatives)
     {
-        if (!IsPrimaryRelic || player != Owner || cardReward is not DifficultyCardReward)
+        if (player != Owner || cardReward is not DifficultyCardReward)
         {
             return false;
         }
@@ -140,10 +154,19 @@ public abstract class DifficultyRelic : RelicModel
             ModelDb.Relic<SacrificeDexterityRelic>().ToMutable()
         ];
         RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
-        if (selected is not null)
+        if (selected is null)
         {
-            await RelicCmd.Obtain(selected, player);
+            return;
         }
+
+        RelicModel? existing = player.Relics.FirstOrDefault(relic => relic.GetType() == selected.GetType());
+        if (existing is not null)
+        {
+            existing.IncrementStackCount();
+            return;
+        }
+
+        await RelicCmd.Obtain(selected, player);
     }
 
     private IEnumerable<(CardRarity Rarity, Type PoolType)> GetBonusCardPools()
@@ -206,28 +229,24 @@ internal sealed class DifficultyCardReward(CardCreationOptions options, CardRari
 
 public sealed class Act2NormalRelic : DifficultyRelic
 {
-    public override int DifficultyPercent => DynamicDifficultySettings.Act2NormalPercent;
     public override int ActIndex => 1;
     protected override int RewardTier => 1;
 }
 
 public sealed class Act2HighRelic : DifficultyRelic
 {
-    public override int DifficultyPercent => DynamicDifficultySettings.Act2HighPercent;
     public override int ActIndex => 1;
     protected override int RewardTier => 2;
 }
 
 public sealed class Act3VeryHighRelic : DifficultyRelic
 {
-    public override int DifficultyPercent => DynamicDifficultySettings.Act3VeryHighPercent;
     public override int ActIndex => 2;
     protected override int RewardTier => 3;
 }
 
 public sealed class Act3ExtremeRelic : DifficultyRelic
 {
-    public override int DifficultyPercent => DynamicDifficultySettings.Act3ExtremePercent;
     public override int ActIndex => 2;
     protected override int RewardTier => 4;
 }

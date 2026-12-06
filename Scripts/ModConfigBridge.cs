@@ -7,7 +7,7 @@ internal static class ModConfigBridge
 {
     private static readonly (string Key, string Label, int DefaultValue)[] PercentOptions =
     [
-        ("act2_normal", "第二幕：普通难度选项", 100),
+        ("act2_normal", "第二幕：普通难度选项", 75),
         ("act2_high", "第二幕：高难度选项", 150),
         ("act3_very_high", "第三幕：高难度选项", 200),
         ("act3_extreme", "第三幕：极高难度选项", 300)

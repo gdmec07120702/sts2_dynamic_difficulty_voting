@@ -11,6 +11,7 @@ public abstract class SacrificeUpgradeRelic : RelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Event;
     public override bool IsStackable => true;
+    public override bool ShowCounter => true;
     public override bool IsAllowedInShops => false;
 }
 

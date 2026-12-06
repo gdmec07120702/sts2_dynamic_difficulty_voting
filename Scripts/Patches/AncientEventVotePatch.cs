@@ -68,9 +68,10 @@ internal static class AncientEventVotePatch
         string key = $"DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.{option}";
         LocString title = new("ancients", $"{key}.title");
         LocString description = new("ancients", $"{key}.description");
-        int percent = GetOptionPercent(ancient.Owner.RunState.CurrentActIndex, option);
-        title.Add("Percent", (decimal)percent);
-        description.Add("Percent", (decimal)percent);
+        int increasePercent = GetOptionPercent(ancient.Owner.RunState.CurrentActIndex, option);
+        title.Add("Percent", (decimal)increasePercent);
+        description.Add("Percent", (decimal)increasePercent);
+        description.Add("TotalPercent", (decimal)(100 + increasePercent));
         return new EventOption(
             ancient,
             () => ApplyVoteChoice(ancient, option),
@@ -101,20 +102,19 @@ internal static class AncientEventVotePatch
                 await RelicCmd.Remove(oldRelic);
             }
 
-            switch (actIndex, option)
+            RelicModel? selectedRelicModel = (actIndex, option) switch
             {
-                case (1, "NORMAL"):
-                    await RelicCmd.Obtain<Act2NormalRelic>(ancient.Owner);
-                    break;
-                case (1, "HIGH"):
-                    await RelicCmd.Obtain<Act2HighRelic>(ancient.Owner);
-                    break;
-                case (2, "VERY_HIGH"):
-                    await RelicCmd.Obtain<Act3VeryHighRelic>(ancient.Owner);
-                    break;
-                case (2, "EXTREME"):
-                    await RelicCmd.Obtain<Act3ExtremeRelic>(ancient.Owner);
-                    break;
+                (1, "NORMAL") => ModelDb.Relic<Act2NormalRelic>().ToMutable(),
+                (1, "HIGH") => ModelDb.Relic<Act2HighRelic>().ToMutable(),
+                (2, "VERY_HIGH") => ModelDb.Relic<Act3VeryHighRelic>().ToMutable(),
+                (2, "EXTREME") => ModelDb.Relic<Act3ExtremeRelic>().ToMutable(),
+                _ => null
+            };
+
+            if (selectedRelicModel is DifficultyRelic selectedRelic)
+            {
+                selectedRelic.ConfiguredIncreasePercent = GetOptionPercent(actIndex, option);
+                await RelicCmd.Obtain(selectedRelic, ancient.Owner);
             }
         }
         catch (Exception ex)
