@@ -1,0 +1,12 @@
+{
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "Keep the current difficulty",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "Future monsters keep their normal health and damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "Set difficulty to {Percent}%",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.title": "Set difficulty to {Percent}%",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.title": "Set difficulty to {Percent}%",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.description": "Future monsters have {Percent}% health and deal {Percent}% damage.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.title": "Set difficulty to {Percent}%",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.description": "Future monsters have {Percent}% health and deal {Percent}% damage."
+}

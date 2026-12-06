@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -60,11 +61,29 @@ internal static class AncientEventVotePatch
 
     private static EventOption VoteOption(AncientEventModel ancient, string option)
     {
+        string key = $"DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.{option}";
+        LocString title = new("ancients", $"{key}.title");
+        LocString description = new("ancients", $"{key}.description");
+        int percent = GetOptionPercent(ancient.Owner.RunState.CurrentActIndex, option);
+        title.Add("Percent", (decimal)percent);
+        description.Add("Percent", (decimal)percent);
         return new EventOption(
             ancient,
             () => ApplyVoteChoice(ancient, option),
-            $"DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.{option}");
+            title,
+            description,
+            key,
+            Array.Empty<IHoverTip>());
     }
+
+    private static int GetOptionPercent(int actIndex, string option) => (actIndex, option) switch
+    {
+        (1, "NORMAL") => DynamicDifficultySettings.Act2NormalPercent,
+        (1, "HIGH") => DynamicDifficultySettings.Act2HighPercent,
+        (2, "VERY_HIGH") => DynamicDifficultySettings.Act3VeryHighPercent,
+        (2, "EXTREME") => DynamicDifficultySettings.Act3ExtremePercent,
+        _ => 100
+    };
 
     private static async Task ApplyVoteChoice(AncientEventModel ancient, string option)
     {

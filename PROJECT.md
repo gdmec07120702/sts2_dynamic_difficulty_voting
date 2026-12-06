@@ -21,7 +21,7 @@
 ## 正在处理
 
 - 配置 UI 依赖运行环境已加载 ModConfig；未安装时仍可通过 settings.json 调整
-- 尚未完成 PCK、本地化、部署及多人/实机验证
+- 投票和遗物中英文文案已添加；需要 Godot 4.5.1 导出 PCK 后重新部署并实机验证
 
 ## 已知问题
 
@@ -40,10 +40,10 @@
 ## 证据入口
 
 - 源码：Scripts\
-- 本地化与资源：DynamicDifficultyVoting\
+- 本地化与资源：DynamicDifficultyVoting\，导出到 DynamicDifficultyVoting.pck
 - 任务记录、决策记录和测试记录：按需使用同名目录
 
 ## 验证记录
 
-- 编译：尚未验证
+- 编译：通过；7 个可空性警告
 - 游戏内运行：尚未验证

@@ -1,0 +1,12 @@
+{
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "维持现状",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "后续怪物的生命和攻击保持原样。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "提升至{Percent}%难度",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.description": "后续怪物的生命值和攻击伤害提升至{Percent}%。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.title": "提升至{Percent}%难度",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "后续怪物的生命值和攻击伤害提升至{Percent}%。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.title": "提升至{Percent}%难度",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.description": "后续怪物的生命值和攻击伤害提升至{Percent}%。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.title": "提升至{Percent}%难度",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.description": "后续怪物的生命值和攻击伤害提升至{Percent}%。"
+}

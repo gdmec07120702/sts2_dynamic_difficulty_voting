@@ -1,0 +1,17 @@
+{
+  "ACT2_NORMAL_RELIC.title": "Combat Scaling",
+  "ACT2_NORMAL_RELIC.description": "Future monsters' health and damage use this difficulty option. After each combat, choose one additional Common card.",
+  "ACT2_NORMAL_RELIC.flavor": "The scales of strength tip toward your foes.",
+  "ACT2_HIGH_RELIC.title": "Stronger Foes",
+  "ACT2_HIGH_RELIC.description": "Future monsters' health and damage use this difficulty option. After each combat, choose one additional Uncommon and one Common card.",
+  "ACT2_HIGH_RELIC.flavor": "The scales of strength tip toward your foes.",
+  "ACT3_VERY_HIGH_RELIC.title": "Severe Challenge",
+  "ACT3_VERY_HIGH_RELIC.description": "Future monsters' health and damage use this difficulty option. After each combat, choose one additional Uncommon and one Rare card.",
+  "ACT3_VERY_HIGH_RELIC.flavor": "The scales of strength tip toward your foes.",
+  "ACT3_EXTREME_RELIC.title": "Extreme Challenge",
+  "ACT3_EXTREME_RELIC.description": "Future monsters' health and damage use this difficulty option. After each combat, choose one additional Uncommon card, one Rare card, and one relic.",
+  "ACT3_EXTREME_RELIC.flavor": "The scales of strength tip toward your foes.",
+  "TEST_STRENGTH_RELIC.title": "Strength Test Relic",
+  "TEST_STRENGTH_RELIC.description": "At the start of each combat, gain 999 Strength.",
+  "TEST_STRENGTH_RELIC.flavor": "For mod testing only."
+}
