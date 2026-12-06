@@ -1,0 +1,16 @@
+bin/
+obj/
+Build/
+.godot/
+*.pck
+*.dll
+*.pdb
+*.log
+
+.work/
+.preview/
+.backup/
+*.tmp
+*.bak
+*.orig
+__pycache__/
