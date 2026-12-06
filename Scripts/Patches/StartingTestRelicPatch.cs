@@ -23,6 +23,11 @@ internal static class StartingTestRelicPatch
         try
         {
             await startingRelicsTask;
+            if (!DynamicDifficultySettings.DebugFreeTravel)
+            {
+                return;
+            }
+
             IRunState? runState = AccessTools.Property(typeof(RunManager), "State")
                 ?.GetValue(runManager) as IRunState;
             if (runState is null)
@@ -46,6 +51,47 @@ internal static class StartingTestRelicPatch
         catch (Exception ex)
         {
             Log.Error($"[{Entry.ModId}] 开局测试遗物发放失败：{ex}");
+        }
+    }
+
+    internal static void RemoveFromCurrentRun()
+    {
+        try
+        {
+            RunManager runManager = RunManager.Instance;
+            if (!runManager.IsInProgress)
+            {
+                return;
+            }
+
+            IRunState? runState = AccessTools.Property(typeof(RunManager), "State")
+                ?.GetValue(runManager) as IRunState;
+            if (runState is not null)
+            {
+                _ = RemoveTestRelicsAsync(runState);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[{Entry.ModId}] 移除测试遗物失败：{ex}");
+        }
+    }
+
+    private static async Task RemoveTestRelicsAsync(IRunState runState)
+    {
+        try
+        {
+            foreach (Player player in runState.Players)
+            {
+                foreach (TestStrengthRelic relic in player.Relics.OfType<TestStrengthRelic>().ToArray())
+                {
+                    await RelicCmd.Remove(relic);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[{Entry.ModId}] 移除测试遗物失败：{ex}");
         }
     }
 }

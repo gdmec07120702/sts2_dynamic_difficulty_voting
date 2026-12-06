@@ -2,6 +2,7 @@ using System.Text.Json;
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
+using DynamicDifficultyVoting.Scripts.Patches;
 
 namespace DynamicDifficultyVoting.Scripts;
 
@@ -68,6 +69,11 @@ internal static class DynamicDifficultySettings
     {
         _debugFreeTravel = enabled;
         NMapScreen.Instance?.SetDebugTravelEnabled(enabled);
+        if (!enabled)
+        {
+            StartingTestRelicPatch.RemoveFromCurrentRun();
+        }
+
         Save();
     }
 
