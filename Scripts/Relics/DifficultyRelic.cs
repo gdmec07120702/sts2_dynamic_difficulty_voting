@@ -241,7 +241,7 @@ internal sealed class DifficultyCardReward(CardCreationOptions options, CardRari
     : CardReward(options, 3, player)
 {
     public override LocString Description => new(
-        "rewards",
+        "gameplay_ui",
         rarity switch
         {
             CardRarity.Common => "DYNAMIC_DIFFICULTY_VOTING_EXTRA_COMMON_CARD",
