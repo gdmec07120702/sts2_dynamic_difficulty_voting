@@ -12,6 +12,7 @@ namespace DynamicDifficultyVoting.Scripts;
 public static class Entry
 {
     public const string ModId = "DynamicDifficultyVoting";
+    public const string ModVersion = "0.1.1";
     public static readonly Harmony Harmony = new($"sts2.mod.{ModId}");
 
     public static void Init()
@@ -29,7 +30,7 @@ public static class Entry
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(TestStrengthRelic));
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(SacrificeStrengthRelic));
             ModHelper.AddModelToPool(typeof(SharedRelicPool), typeof(SacrificeDexterityRelic));
-            Log.Info($"[{ModId}] initialized");
+            Log.Info($"[{ModId}] initialized v{ModVersion}");
         }
         catch (Exception ex)
         {

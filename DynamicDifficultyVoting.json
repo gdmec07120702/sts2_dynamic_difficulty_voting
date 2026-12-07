@@ -1,9 +1,9 @@
 {
   "id": "DynamicDifficultyVoting",
-  "name": "动态难度投票",
+  "name": "动态难度投票 v0.1.1",
   "author": "gdmec07120702",
   "description": "在第二、第三幕古代遗物选择后投票决定后续战斗难度。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,
