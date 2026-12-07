@@ -14,6 +14,12 @@ public abstract class SacrificeUpgradeRelic : RelicModel
     public override bool ShowCounter => true;
     public override int DisplayAmount => StackCount;
     public override bool IsAllowedInShops => false;
+
+    internal void IncrementStackCountAndRefresh()
+    {
+        IncrementStackCount();
+        InvokeDisplayAmountChanged();
+    }
 }
 
 public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic

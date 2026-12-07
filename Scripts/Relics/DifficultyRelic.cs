@@ -162,7 +162,6 @@ public abstract class DifficultyRelic : RelicModel
             return false;
         }
 
-        alternatives.RemoveAll(static alternative => alternative.OptionId == "Skip");
         alternatives.Add(new CardRewardAlternative(
             "DYNAMIC_DIFFICULTY_SACRIFICE",
             () => ChooseSacrificeUpgrade(player),
@@ -184,9 +183,9 @@ public abstract class DifficultyRelic : RelicModel
         }
 
         RelicModel? existing = player.Relics.FirstOrDefault(relic => relic.GetType() == selected.GetType());
-        if (existing is not null)
+        if (existing is SacrificeUpgradeRelic sacrificeRelic)
         {
-            existing.IncrementStackCount();
+            sacrificeRelic.IncrementStackCountAndRefresh();
             return;
         }
 
