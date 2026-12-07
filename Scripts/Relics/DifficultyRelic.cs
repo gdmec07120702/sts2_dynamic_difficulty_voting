@@ -203,12 +203,24 @@ public abstract class DifficultyRelic : RelicModel
             _ => []
         };
 
-        return rarities.Select(rarity => (rarity, GetPoolType(Owner.Character.CardPool.GetType(), rarity)));
+        foreach (CardRarity rarity in rarities)
+        {
+            Type? poolType = GetPoolType(Owner.Character.CardPool.GetType(), rarity);
+            if (poolType is null)
+            {
+                Log.Warn(
+                    $"[{Entry.ModId}] 跳过额外卡牌奖励：未支持卡池 " +
+                    $"{Owner.Character.CardPool.GetType().Name}/{rarity}。");
+                continue;
+            }
+
+            yield return (rarity, poolType);
+        }
     }
 
     private bool ShouldAddRelicReward() => RewardTier is 2 or 3 or 4;
 
-    private static Type GetPoolType(Type characterPoolType, CardRarity rarity)
+    private static Type? GetPoolType(Type characterPoolType, CardRarity rarity)
     {
         string characterPool = characterPoolType.Name;
         return (characterPool, rarity) switch
@@ -228,7 +240,10 @@ public abstract class DifficultyRelic : RelicModel
             ("NecrobinderCardPool", CardRarity.Common) => typeof(NecrobinderCommonRewardCardPool),
             ("NecrobinderCardPool", CardRarity.Uncommon) => typeof(NecrobinderUncommonRewardCardPool),
             ("NecrobinderCardPool", CardRarity.Rare) => typeof(NecrobinderRareRewardCardPool),
-            _ => throw new InvalidOperationException($"No reward card pool for {characterPool}/{rarity}.")
+            ("WatcherCardPool", CardRarity.Common) => typeof(WatcherCommonRewardCardPool),
+            ("WatcherCardPool", CardRarity.Uncommon) => typeof(WatcherUncommonRewardCardPool),
+            ("WatcherCardPool", CardRarity.Rare) => typeof(WatcherRareRewardCardPool),
+            _ => null
         };
     }
 

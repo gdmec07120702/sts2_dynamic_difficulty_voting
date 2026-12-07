@@ -13,6 +13,9 @@ public abstract class DifficultyRewardCardPool : CardPoolModel
     protected abstract CardPoolModel SourcePool { get; }
     protected abstract CardRarity RewardRarity { get; }
 
+    protected static CardPoolModel GetSourcePool(string poolTypeName) =>
+        ModelDb.AllCardPools.First(pool => pool.GetType().Name == poolTypeName);
+
     public override string Title => SourcePool.Title;
     public override string EnergyColorName => SourcePool.EnergyColorName;
     public override string CardFrameMaterialPath => SourcePool.CardFrameMaterialPath;
@@ -123,5 +126,23 @@ public sealed class NecrobinderUncommonRewardCardPool : DifficultyRewardCardPool
 public sealed class NecrobinderRareRewardCardPool : DifficultyRewardCardPool
 {
     protected override CardPoolModel SourcePool => ModelDb.CardPool<NecrobinderCardPool>();
+    protected override CardRarity RewardRarity => CardRarity.Rare;
+}
+
+public sealed class WatcherCommonRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("WatcherCardPool");
+    protected override CardRarity RewardRarity => CardRarity.Common;
+}
+
+public sealed class WatcherUncommonRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("WatcherCardPool");
+    protected override CardRarity RewardRarity => CardRarity.Uncommon;
+}
+
+public sealed class WatcherRareRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("WatcherCardPool");
     protected override CardRarity RewardRarity => CardRarity.Rare;
 }
