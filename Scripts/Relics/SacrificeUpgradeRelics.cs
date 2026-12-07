@@ -4,27 +4,14 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.Logging;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
 
 public abstract class SacrificeUpgradeRelic : RelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Event;
-    public override bool IsStackable => true;
-    public override bool ShowCounter => true;
-    public override int DisplayAmount => StackCount;
+    public override bool IsStackable => false;
     public override bool IsAllowedInShops => false;
-
-    internal void IncrementStackCountAndRefresh()
-    {
-        int previousStackCount = StackCount;
-        IncrementStackCount();
-        InvokeDisplayAmountChanged();
-        Log.Info(
-            $"[{Entry.ModId}] 献祭遗物叠层：relic={GetType().Name}, owner={Owner.Creature.LogName}, " +
-            $"stack={previousStackCount}->{StackCount}.");
-    }
 }
 
 public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic
@@ -34,13 +21,10 @@ public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic
 
     public override Task BeforeCombatStart()
     {
-        Log.Info(
-            $"[{Entry.ModId}] 献祭力量应用：owner={Owner.Creature.LogName}, relicStack={StackCount}, " +
-            $"strengthToApply={StackCount}.");
         return PowerCmd.Apply<StrengthPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
-            StackCount,
+            2,
             Owner.Creature,
             null);
     }
@@ -53,13 +37,42 @@ public sealed class SacrificeDexterityRelic : SacrificeUpgradeRelic
 
     public override Task BeforeCombatStart()
     {
-        Log.Info(
-            $"[{Entry.ModId}] 献祭敏捷应用：owner={Owner.Creature.LogName}, relicStack={StackCount}, " +
-            $"dexterityToApply={StackCount * 2}.");
         return PowerCmd.Apply<DexterityPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
-            StackCount * 2,
+            2,
+            Owner.Creature,
+            null);
+    }
+}
+
+public sealed class SacrificeSlipperyRelic : SacrificeUpgradeRelic
+{
+    protected override string IconBaseName => "ornamental_fan";
+    protected override string BigIconPath => "res://images/relics/ornamental_fan.png";
+
+    public override Task BeforeCombatStart()
+    {
+        return PowerCmd.Apply<SlipperyPower>(
+            new ThrowingPlayerChoiceContext(),
+            Owner.Creature,
+            2,
+            Owner.Creature,
+            null);
+    }
+}
+
+public sealed class SacrificeBufferRelic : SacrificeUpgradeRelic
+{
+    protected override string IconBaseName => "anchor";
+    protected override string BigIconPath => "res://images/relics/anchor.png";
+
+    public override Task BeforeCombatStart()
+    {
+        return PowerCmd.Apply<BufferPower>(
+            new ThrowingPlayerChoiceContext(),
+            Owner.Creature,
+            1,
             Owner.Creature,
             null);
     }

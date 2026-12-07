@@ -162,6 +162,11 @@ public abstract class DifficultyRelic : RelicModel
             return false;
         }
 
+        if (GetAvailableSacrificeRelics(player).Length == 0)
+        {
+            return false;
+        }
+
         alternatives.Add(new CardRewardAlternative(
             "DYNAMIC_DIFFICULTY_SACRIFICE",
             () => ChooseSacrificeUpgrade(player),
@@ -171,34 +176,45 @@ public abstract class DifficultyRelic : RelicModel
 
     private static async Task ChooseSacrificeUpgrade(Player player)
     {
-        RelicModel[] options =
-        [
-            ModelDb.Relic<SacrificeStrengthRelic>().ToMutable(),
-            ModelDb.Relic<SacrificeDexterityRelic>().ToMutable()
-        ];
-        RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
-        if (selected is null)
+        RelicModel[] options = GetAvailableSacrificeRelics(player);
+        if (options.Length == 0)
         {
-            Log.Info(
-                $"[{Entry.ModId}] 献祭选择跳过：owner={player.Creature.LogName}, " +
-                $"relics={string.Join(",", player.Relics.OfType<SacrificeUpgradeRelic>().Select(static relic => $"{relic.GetType().Name}:{relic.StackCount}"))}.");
             return;
         }
 
-        RelicModel? existing = player.Relics.FirstOrDefault(relic => relic.GetType() == selected.GetType());
-        if (existing is SacrificeUpgradeRelic sacrificeRelic)
+        RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
+        if (selected is null)
         {
-            sacrificeRelic.IncrementStackCountAndRefresh();
-            Log.Info(
-                $"[{Entry.ModId}] 献祭选择完成：owner={player.Creature.LogName}, " +
-                $"choice={selected.GetType().Name}, existing=true, stack={sacrificeRelic.StackCount}.");
             return;
         }
 
         await RelicCmd.Obtain(selected, player);
-        Log.Info(
-            $"[{Entry.ModId}] 献祭选择完成：owner={player.Creature.LogName}, " +
-            $"choice={selected.GetType().Name}, existing=false, stack={selected.StackCount}.");
+    }
+
+    private static RelicModel[] GetAvailableSacrificeRelics(Player player)
+    {
+        List<RelicModel> options = [];
+        if (!player.Relics.OfType<SacrificeStrengthRelic>().Any())
+        {
+            options.Add(ModelDb.Relic<SacrificeStrengthRelic>().ToMutable());
+        }
+
+        if (!player.Relics.OfType<SacrificeDexterityRelic>().Any())
+        {
+            options.Add(ModelDb.Relic<SacrificeDexterityRelic>().ToMutable());
+        }
+
+        if (!player.Relics.OfType<SacrificeSlipperyRelic>().Any())
+        {
+            options.Add(ModelDb.Relic<SacrificeSlipperyRelic>().ToMutable());
+        }
+
+        if (!player.Relics.OfType<SacrificeBufferRelic>().Any())
+        {
+            options.Add(ModelDb.Relic<SacrificeBufferRelic>().ToMutable());
+        }
+
+        return options.ToArray();
     }
 
     private IEnumerable<(CardRarity Rarity, Type PoolType)> GetBonusCardPools()

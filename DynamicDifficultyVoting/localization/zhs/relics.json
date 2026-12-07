@@ -15,9 +15,15 @@
   "TEST_STRENGTH_RELIC.description": "每场战斗开始时，获得999点力量。",
   "TEST_STRENGTH_RELIC.flavor": "仅用于模组测试。",
   "SACRIFICE_STRENGTH_RELIC.title": "献祭：力量",
-  "SACRIFICE_STRENGTH_RELIC.description": "每场战斗开始时，获得与此遗物层数相同的力量。",
+  "SACRIFICE_STRENGTH_RELIC.description": "每场战斗开始时，获得2点力量。",
   "SACRIFICE_STRENGTH_RELIC.flavor": "舍弃眼前的选择，换取更强的打击。",
   "SACRIFICE_DEXTERITY_RELIC.title": "献祭：敏捷",
-  "SACRIFICE_DEXTERITY_RELIC.description": "每场战斗开始时，每层此遗物使你获得2点敏捷。",
-  "SACRIFICE_DEXTERITY_RELIC.flavor": "舍弃眼前的选择，换取灵活的身手。"
+  "SACRIFICE_DEXTERITY_RELIC.description": "每场战斗开始时，获得2点敏捷。",
+  "SACRIFICE_DEXTERITY_RELIC.flavor": "舍弃眼前的选择，换取灵活的身手。",
+  "SACRIFICE_SLIPPERY_RELIC.title": "献祭：滑溜",
+  "SACRIFICE_SLIPPERY_RELIC.description": "每场战斗开始时，获得2层滑溜。",
+  "SACRIFICE_SLIPPERY_RELIC.flavor": "舍弃眼前的选择，让伤害从身边滑开。",
+  "SACRIFICE_BUFFER_RELIC.title": "献祭：缓冲",
+  "SACRIFICE_BUFFER_RELIC.description": "每场战斗开始时，获得1层缓冲。",
+  "SACRIFICE_BUFFER_RELIC.flavor": "舍弃眼前的选择，抵消一次伤害。"
 }
