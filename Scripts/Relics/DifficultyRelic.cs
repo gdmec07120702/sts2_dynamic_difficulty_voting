@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Logging;
 using DynamicDifficultyVoting.Scripts.Rewards;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
@@ -46,22 +47,33 @@ public abstract class DifficultyRelic : RelicModel
 
     public override Task BeforeCombatStart()
     {
-        if (!IsPrimaryRelic || Owner.RunState.CurrentActIndex != ActIndex)
+        bool isPrimaryRelic = IsPrimaryRelic;
+        int currentActIndex = Owner.RunState.CurrentActIndex;
+        if (!isPrimaryRelic || currentActIndex != ActIndex)
         {
+            Log.Info(
+                $"[{Entry.ModId}] 难度缩放未启用：relic={GetType().Name}, owner={Owner.Creature.LogName}, " +
+                $"primary={isPrimaryRelic}, currentAct={currentActIndex}, relicAct={ActIndex}.");
             return Task.CompletedTask;
         }
 
         ICombatState? combatState = Owner.Creature.CombatState;
         if (combatState is null)
         {
+            Log.Info($"[{Entry.ModId}] 难度缩放未执行：relic={GetType().Name}, combatState=null.");
             return Task.CompletedTask;
         }
 
+        int monsterCount = 0;
         foreach (Creature enemy in combatState.Enemies.Where(static creature => creature.IsMonster))
         {
+            monsterCount++;
             ScaleMonsterHealth(enemy);
         }
 
+        Log.Info(
+            $"[{Entry.ModId}] 战斗怪物血量缩放完成：relic={GetType().Name}, " +
+            $"difficulty={DifficultyPercent}%, monsters={monsterCount}, encounter={combatState.Encounter?.Id}.");
         return Task.CompletedTask;
     }
 
@@ -77,9 +89,15 @@ public abstract class DifficultyRelic : RelicModel
 
     private void ScaleMonsterHealth(Creature creature)
     {
+        int originalHp = creature.MaxHp;
         int scaledHp = (int)Math.Ceiling(creature.MaxHp * DifficultyPercent / 100d);
         creature.SetMaxHpInternal(scaledHp);
         creature.SetCurrentHpInternal(scaledHp);
+        Log.Info(
+            $"[{Entry.ModId}] 怪物血量缩放：monster={creature.ModelId}, name={creature.LogName}, " +
+            $"hp={originalHp}->{scaledHp}, currentHp={creature.CurrentHp}, " +
+            $"monsterHpBeforeModification={creature.MonsterMaxHpBeforeModification?.ToString() ?? "unknown"}, " +
+            $"difficulty={DifficultyPercent}%.");
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -93,7 +111,13 @@ public abstract class DifficultyRelic : RelicModel
         if (IsPrimaryRelic && dealer is { IsEnemy: true, IsMonster: true } &&
             Owner.RunState.CurrentActIndex == ActIndex)
         {
-            return DifficultyPercent / 100m;
+            decimal multiplier = DifficultyPercent / 100m;
+            Log.Info(
+                $"[{Entry.ModId}] 怪物攻击倍率钩子：monster={dealer.ModelId}, name={dealer.LogName}, " +
+                $"target={target?.ModelId.ToString() ?? "null"}, inputAmount={amount}, " +
+                $"relicMultiplier={multiplier}, amountAfterThisMultiplier={amount * multiplier}, " +
+                $"difficulty={DifficultyPercent}%, props={props}.");
+            return multiplier;
         }
 
         return 1m;
