@@ -3,7 +3,7 @@
   "ACT2_NORMAL_RELIC.description": "后续怪物的生命值和攻击伤害按此难度选项调整。每场战斗胜利后，普通牌和罕见牌各额外进行一次三选一。",
   "ACT2_NORMAL_RELIC.flavor": "力量的天平向对手倾斜。",
   "ACT2_HIGH_RELIC.title": "强敌来袭",
-  "ACT2_HIGH_RELIC.description": "后续怪物的生命值和攻击伤害按此难度选项调整。每场战斗胜利后，罕见牌额外进行一次三选一，并获得一个遗物奖励。",
+  "ACT2_HIGH_RELIC.description": "后续怪物的生命值和攻击伤害按此难度选项调整。每场战斗胜利后，普通牌和罕见牌各额外进行一次三选一，并获得一个遗物奖励。",
   "ACT2_HIGH_RELIC.flavor": "力量的天平向对手倾斜。",
   "ACT3_VERY_HIGH_RELIC.title": "严酷挑战",
   "ACT3_VERY_HIGH_RELIC.description": "后续怪物的生命值和攻击伤害按此难度选项调整。每场战斗胜利后，普通牌和罕见牌各额外进行一次三选一，并获得一个遗物奖励。",

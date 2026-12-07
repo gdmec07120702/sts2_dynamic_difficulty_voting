@@ -5,7 +5,7 @@
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "Increase difficulty by {Percent}%",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.description": "Future monsters have {TotalPercent}% of their base health and deal {TotalPercent}% of their base damage. After each combat, choose 1 of 3 Common cards and 1 of 3 Uncommon cards.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.title": "Increase difficulty by {Percent}%",
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "Future monsters have {TotalPercent}% of their base health and deal {TotalPercent}% of their base damage. After each combat, choose 1 of 3 Uncommon cards and gain one relic reward.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.HIGH.description": "Future monsters have {TotalPercent}% of their base health and deal {TotalPercent}% of their base damage. After each combat, choose 1 of 3 Common cards and 1 of 3 Uncommon cards, and gain one relic reward.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.title": "Increase difficulty by {Percent}%",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.VERY_HIGH.description": "Future monsters have {TotalPercent}% of their base health and deal {TotalPercent}% of their base damage. After each combat, choose 1 of 3 Common cards and 1 of 3 Uncommon cards, and gain one relic reward.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.EXTREME.title": "Increase difficulty by {Percent}%",

@@ -197,7 +197,7 @@ public abstract class DifficultyRelic : RelicModel
         CardRarity[] rarities = RewardTier switch
         {
             1 => [CardRarity.Common, CardRarity.Uncommon],
-            2 => [CardRarity.Uncommon],
+            2 => [CardRarity.Common, CardRarity.Uncommon],
             3 => [CardRarity.Common, CardRarity.Uncommon],
             4 => [CardRarity.Uncommon, CardRarity.Rare],
             _ => []
