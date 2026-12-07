@@ -145,7 +145,7 @@ public abstract class DifficultyRelic : RelicModel
 
         if (ShouldAddRelicReward())
         {
-            rewards.Add(new RelicReward(RelicRarity.None, player));
+            rewards.Add(new RelicReward(RelicRarity.None, player, player.RunState.Rng.UpFront));
             modified = true;
         }
 
