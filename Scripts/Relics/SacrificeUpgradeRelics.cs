@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Logging;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
 
@@ -17,8 +18,12 @@ public abstract class SacrificeUpgradeRelic : RelicModel
 
     internal void IncrementStackCountAndRefresh()
     {
+        int previousStackCount = StackCount;
         IncrementStackCount();
         InvokeDisplayAmountChanged();
+        Log.Info(
+            $"[{Entry.ModId}] 献祭遗物叠层：relic={GetType().Name}, owner={Owner.Creature.LogName}, " +
+            $"stack={previousStackCount}->{StackCount}.");
     }
 }
 
@@ -29,6 +34,9 @@ public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic
 
     public override Task BeforeCombatStart()
     {
+        Log.Info(
+            $"[{Entry.ModId}] 献祭力量应用：owner={Owner.Creature.LogName}, relicStack={StackCount}, " +
+            $"strengthToApply={StackCount}.");
         return PowerCmd.Apply<StrengthPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
@@ -45,6 +53,9 @@ public sealed class SacrificeDexterityRelic : SacrificeUpgradeRelic
 
     public override Task BeforeCombatStart()
     {
+        Log.Info(
+            $"[{Entry.ModId}] 献祭敏捷应用：owner={Owner.Creature.LogName}, relicStack={StackCount}, " +
+            $"dexterityToApply={StackCount * 2}.");
         return PowerCmd.Apply<DexterityPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,

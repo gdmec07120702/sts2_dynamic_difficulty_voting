@@ -12,7 +12,7 @@ namespace DynamicDifficultyVoting.Scripts;
 public static class Entry
 {
     public const string ModId = "DynamicDifficultyVoting";
-    public const string ModVersion = "0.1.6";
+    public const string ModVersion = "0.1.7";
     public static readonly Harmony Harmony = new($"sts2.mod.{ModId}");
 
     public static void Init()

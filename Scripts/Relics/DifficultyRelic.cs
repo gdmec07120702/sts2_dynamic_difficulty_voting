@@ -179,6 +179,9 @@ public abstract class DifficultyRelic : RelicModel
         RelicModel? selected = await RelicSelectCmd.FromChooseARelicScreen(player, options);
         if (selected is null)
         {
+            Log.Info(
+                $"[{Entry.ModId}] 献祭选择跳过：owner={player.Creature.LogName}, " +
+                $"relics={string.Join(",", player.Relics.OfType<SacrificeUpgradeRelic>().Select(static relic => $"{relic.GetType().Name}:{relic.StackCount}"))}.");
             return;
         }
 
@@ -186,10 +189,16 @@ public abstract class DifficultyRelic : RelicModel
         if (existing is SacrificeUpgradeRelic sacrificeRelic)
         {
             sacrificeRelic.IncrementStackCountAndRefresh();
+            Log.Info(
+                $"[{Entry.ModId}] 献祭选择完成：owner={player.Creature.LogName}, " +
+                $"choice={selected.GetType().Name}, existing=true, stack={sacrificeRelic.StackCount}.");
             return;
         }
 
         await RelicCmd.Obtain(selected, player);
+        Log.Info(
+            $"[{Entry.ModId}] 献祭选择完成：owner={player.Creature.LogName}, " +
+            $"choice={selected.GetType().Name}, existing=false, stack={selected.StackCount}.");
     }
 
     private IEnumerable<(CardRarity Rarity, Type PoolType)> GetBonusCardPools()
