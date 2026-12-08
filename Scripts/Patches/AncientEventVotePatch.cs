@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using DynamicDifficultyVoting.Scripts.Relics;
 
@@ -36,24 +37,25 @@ internal static class AncientEventVotePatch
             return true;
         }
 
-        if (ancient.Owner.RunState.CurrentActIndex is not (1 or 2))
+        if (ancient.Owner?.RunState is not { CurrentActIndex: 1 or 2 } runState
+            || runState.CurrentRoom is EventRoom { IsPreFinished: true })
         {
             return true;
         }
 
-        int actIndex = ancient.Owner.RunState.CurrentActIndex;
-        var options = actIndex == 1
+        DifficultyVotePercentages percentages = AncientDifficultySync.ForVote(runState);
+        var options = runState.CurrentActIndex == 1
             ? new[]
             {
-                VoteOption(ancient, "UNCHANGED"),
-                VoteOption(ancient, "NORMAL"),
-                VoteOption(ancient, "HIGH")
+                VoteOption(ancient, "UNCHANGED", 0),
+                VoteOption(ancient, "NORMAL", percentages.Lower),
+                VoteOption(ancient, "HIGH", percentages.Higher)
             }
             : new[]
             {
-                VoteOption(ancient, "UNCHANGED"),
-                VoteOption(ancient, "VERY_HIGH"),
-                VoteOption(ancient, "EXTREME")
+                VoteOption(ancient, "UNCHANGED", 0),
+                VoteOption(ancient, "VERY_HIGH", percentages.Lower),
+                VoteOption(ancient, "EXTREME", percentages.Higher)
             };
 
         LocString voteBody = new("ancients", "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body");
@@ -63,39 +65,34 @@ internal static class AncientEventVotePatch
         return false;
     }
 
-    private static EventOption VoteOption(AncientEventModel ancient, string option)
+    private static EventOption VoteOption(AncientEventModel ancient, string option, int increasePercent)
     {
         string key = $"DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.{option}";
         LocString title = new("ancients", $"{key}.title");
         LocString description = new("ancients", $"{key}.description");
-        int increasePercent = GetOptionPercent(ancient.Owner.RunState.CurrentActIndex, option);
         title.Add("Percent", (decimal)increasePercent);
         description.Add("Percent", (decimal)increasePercent);
         description.Add("TotalPercent", (decimal)(100 + increasePercent));
         return new EventOption(
             ancient,
-            () => ApplyVoteChoice(ancient, option),
+            () => ApplyVoteChoice(ancient, option, increasePercent),
             title,
             description,
             key,
             Array.Empty<IHoverTip>());
     }
 
-    private static int GetOptionPercent(int actIndex, string option) => (actIndex, option) switch
+    private static async Task ApplyVoteChoice(AncientEventModel ancient, string option, int increasePercent)
     {
-        (1, "NORMAL") => DynamicDifficultySettings.Act2NormalPercent,
-        (1, "HIGH") => DynamicDifficultySettings.Act2HighPercent,
-        (2, "VERY_HIGH") => DynamicDifficultySettings.Act3VeryHighPercent,
-        (2, "EXTREME") => DynamicDifficultySettings.Act3ExtremePercent,
-        _ => 100
-    };
+        if (ancient.Owner is not { RunState: { } runState } owner)
+        {
+            return;
+        }
 
-    private static async Task ApplyVoteChoice(AncientEventModel ancient, string option)
-    {
-        int actIndex = ancient.Owner.RunState.CurrentActIndex;
+        int actIndex = runState.CurrentActIndex;
         try
         {
-            foreach (RelicModel oldRelic in ancient.Owner.Relics
+            foreach (RelicModel oldRelic in owner.Relics
                          .Where(static relic => DifficultyRelic.IsDifficultyRelic(relic))
                          .ToArray())
             {
@@ -113,8 +110,9 @@ internal static class AncientEventVotePatch
 
             if (selectedRelicModel is DifficultyRelic selectedRelic)
             {
-                selectedRelic.ConfiguredIncreasePercent = GetOptionPercent(actIndex, option);
-                await RelicCmd.Obtain(selectedRelic, ancient.Owner);
+                selectedRelic.ConfiguredIncreasePercent = increasePercent;
+                await RelicCmd.Obtain(selectedRelic, owner);
+                Log.Info($"[{Entry.ModId}] Applied {option} difficulty: +{increasePercent}% ({selectedRelic.DifficultyPercent}% total).");
             }
         }
         catch (Exception ex)
