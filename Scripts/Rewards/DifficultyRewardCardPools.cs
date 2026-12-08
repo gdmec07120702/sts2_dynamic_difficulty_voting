@@ -146,3 +146,21 @@ public sealed class WatcherRareRewardCardPool : DifficultyRewardCardPool
     protected override CardPoolModel SourcePool => GetSourcePool("WatcherCardPool");
     protected override CardRarity RewardRarity => CardRarity.Rare;
 }
+
+public sealed class FoolCommonRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("FoolCardPool");
+    protected override CardRarity RewardRarity => CardRarity.Common;
+}
+
+public sealed class FoolUncommonRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("FoolCardPool");
+    protected override CardRarity RewardRarity => CardRarity.Uncommon;
+}
+
+public sealed class FoolRareRewardCardPool : DifficultyRewardCardPool
+{
+    protected override CardPoolModel SourcePool => GetSourcePool("FoolCardPool");
+    protected override CardRarity RewardRarity => CardRarity.Rare;
+}

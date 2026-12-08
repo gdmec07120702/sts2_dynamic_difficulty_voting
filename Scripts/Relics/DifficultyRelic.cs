@@ -268,6 +268,9 @@ public abstract class DifficultyRelic : RelicModel
             ("WatcherCardPool", CardRarity.Common) => typeof(WatcherCommonRewardCardPool),
             ("WatcherCardPool", CardRarity.Uncommon) => typeof(WatcherUncommonRewardCardPool),
             ("WatcherCardPool", CardRarity.Rare) => typeof(WatcherRareRewardCardPool),
+            ("FoolCardPool", CardRarity.Common) => typeof(FoolCommonRewardCardPool),
+            ("FoolCardPool", CardRarity.Uncommon) => typeof(FoolUncommonRewardCardPool),
+            ("FoolCardPool", CardRarity.Rare) => typeof(FoolRareRewardCardPool),
             _ => null
         };
     }
