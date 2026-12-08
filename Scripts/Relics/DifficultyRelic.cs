@@ -39,8 +39,9 @@ public abstract class DifficultyRelic : RelicModel
     protected abstract int RewardTier { get; }
 
     public override RelicRarity Rarity => RelicRarity.Event;
-    protected override string IconBaseName => "girya";
-    protected override string BigIconPath => "res://images/relics/girya.png";
+    public override string PackedIconPath => "res://DynamicDifficultyVoting/images/relics/difficulty_preview.png";
+    protected override string PackedIconOutlinePath => PackedIconPath;
+    protected override string BigIconPath => "res://DynamicDifficultyVoting/images/relics/difficulty.png";
     public override bool IsAllowedInShops => false;
 
     public static bool IsDifficultyRelic(RelicModel relic) => relic is DifficultyRelic;
@@ -194,15 +195,8 @@ public abstract class DifficultyRelic : RelicModel
     private static RelicModel[] GetAvailableSacrificeRelics(Player player)
     {
         List<RelicModel> options = [];
-        if (!player.Relics.OfType<SacrificeStrengthRelic>().Any())
-        {
-            options.Add(ModelDb.Relic<SacrificeStrengthRelic>().ToMutable());
-        }
-
-        if (!player.Relics.OfType<SacrificeDexterityRelic>().Any())
-        {
-            options.Add(ModelDb.Relic<SacrificeDexterityRelic>().ToMutable());
-        }
+        options.Add(ModelDb.Relic<SacrificeStrengthRelic>().ToMutable());
+        options.Add(ModelDb.Relic<SacrificeDexterityRelic>().ToMutable());
 
         if (!player.Relics.OfType<SacrificeSlipperyRelic>().Any())
         {

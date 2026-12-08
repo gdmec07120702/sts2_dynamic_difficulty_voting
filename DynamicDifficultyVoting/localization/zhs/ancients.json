@@ -1,5 +1,5 @@
 {
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\n持有难度遗物时，每次战斗胜利后的额外卡牌奖励都可以选择献祭，改选一件尚未拥有的遗物：战斗开始时获得力量+2、敏捷+2、滑溜+2或缓冲+1。",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\n持有难度遗物时，每次战斗胜利后的额外卡牌奖励都可以选择献祭，改选一件遗物：每件力量遗物使你在战斗开始时获得1点力量，每件敏捷遗物使你获得2点敏捷；滑溜+2和缓冲+1的遗物各限一件。",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "维持现状",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "后续怪物的生命和攻击保持原样。",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "增加{Percent}%难度",

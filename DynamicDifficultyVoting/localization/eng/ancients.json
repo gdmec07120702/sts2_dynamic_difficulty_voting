@@ -1,5 +1,5 @@
 {
-  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\nWhile you have a difficulty relic, each extra card reward after combat can be sacrificed for one relic you do not own: gain 2 Strength, 2 Dexterity, 2 Slippery, or 1 Buffer at the start of combat.",
+  "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.body": "{OriginalDescription}\n\nWhile you have a difficulty relic, each extra card reward after combat can be sacrificed for one relic: each Strength relic grants 1 Strength and each Dexterity relic grants 2 Dexterity at the start of combat. The relics granting 2 Slippery and 1 Buffer can each be obtained once.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.title": "Keep the current difficulty",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.UNCHANGED.description": "Future monsters keep their normal health and damage.",
   "DYNAMIC_DIFFICULTY_VOTING.pages.VOTE.options.NORMAL.title": "Increase difficulty by {Percent}%",

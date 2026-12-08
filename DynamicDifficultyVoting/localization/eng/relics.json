@@ -15,7 +15,7 @@
   "TEST_STRENGTH_RELIC.description": "At the start of each combat, gain 999 Strength.",
   "TEST_STRENGTH_RELIC.flavor": "For mod testing only.",
   "SACRIFICE_STRENGTH_RELIC.title": "Sacrifice: Strength",
-  "SACRIFICE_STRENGTH_RELIC.description": "At the start of each combat, gain 2 Strength.",
+  "SACRIFICE_STRENGTH_RELIC.description": "At the start of each combat, gain 1 Strength.",
   "SACRIFICE_STRENGTH_RELIC.flavor": "Give up the present choice for a stronger strike.",
   "SACRIFICE_DEXTERITY_RELIC.title": "Sacrifice: Dexterity",
   "SACRIFICE_DEXTERITY_RELIC.description": "At the start of each combat, gain 2 Dexterity.",

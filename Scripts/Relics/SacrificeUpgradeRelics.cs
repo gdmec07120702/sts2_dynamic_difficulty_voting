@@ -16,15 +16,16 @@ public abstract class SacrificeUpgradeRelic : RelicModel
 
 public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic
 {
-    protected override string IconBaseName => "girya";
-    protected override string BigIconPath => "res://images/relics/girya.png";
+    public override string PackedIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_strength_preview.png";
+    protected override string PackedIconOutlinePath => PackedIconPath;
+    protected override string BigIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_strength.png";
 
     public override Task BeforeCombatStart()
     {
         return PowerCmd.Apply<StrengthPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
-            2,
+            1,
             Owner.Creature,
             null);
     }
@@ -32,8 +33,9 @@ public sealed class SacrificeStrengthRelic : SacrificeUpgradeRelic
 
 public sealed class SacrificeDexterityRelic : SacrificeUpgradeRelic
 {
-    protected override string IconBaseName => "kunai";
-    protected override string BigIconPath => "res://images/relics/kunai.png";
+    public override string PackedIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_dexterity_preview.png";
+    protected override string PackedIconOutlinePath => PackedIconPath;
+    protected override string BigIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_dexterity.png";
 
     public override Task BeforeCombatStart()
     {
@@ -48,8 +50,9 @@ public sealed class SacrificeDexterityRelic : SacrificeUpgradeRelic
 
 public sealed class SacrificeSlipperyRelic : SacrificeUpgradeRelic
 {
-    protected override string IconBaseName => "ornamental_fan";
-    protected override string BigIconPath => "res://images/relics/ornamental_fan.png";
+    public override string PackedIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_slippery_preview.png";
+    protected override string PackedIconOutlinePath => PackedIconPath;
+    protected override string BigIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_slippery.png";
 
     public override Task BeforeCombatStart()
     {
@@ -64,8 +67,9 @@ public sealed class SacrificeSlipperyRelic : SacrificeUpgradeRelic
 
 public sealed class SacrificeBufferRelic : SacrificeUpgradeRelic
 {
-    protected override string IconBaseName => "anchor";
-    protected override string BigIconPath => "res://images/relics/anchor.png";
+    public override string PackedIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_buffer_preview.png";
+    protected override string PackedIconOutlinePath => PackedIconPath;
+    protected override string BigIconPath => "res://DynamicDifficultyVoting/images/relics/sacrifice_buffer.png";
 
     public override Task BeforeCombatStart()
     {
