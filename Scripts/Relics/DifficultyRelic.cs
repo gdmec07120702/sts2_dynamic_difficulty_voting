@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Logging;
+using DynamicDifficultyVoting.Scripts.Patches;
 using DynamicDifficultyVoting.Scripts.Rewards;
 
 namespace DynamicDifficultyVoting.Scripts.Relics;
@@ -94,6 +95,7 @@ public abstract class DifficultyRelic : RelicModel
         int scaledHp = (int)Math.Ceiling(creature.MaxHp * DifficultyPercent / 100d);
         creature.SetMaxHpInternal(scaledHp);
         creature.SetCurrentHpInternal(scaledHp);
+        MonsterRevivalHealthPatch.Track(creature, DifficultyPercent);
         Log.Info(
             $"[{Entry.ModId}] 怪物血量缩放：monster={creature.ModelId}, name={creature.LogName}, " +
             $"hp={originalHp}->{scaledHp}, currentHp={creature.CurrentHp}, " +
